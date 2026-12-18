@@ -1,6 +1,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { loadRig } from './rig.js';
 import { walkBob } from './walk.js';
+import { step } from './steps.js';
 
 const MODEL = 'assets/models/Lyvt_R15.bbmodel';
 const SKIN = 'assets/skins/Lyvt.png';
@@ -177,6 +178,27 @@ function markLeaned() {
   document.body.classList.add('leaned');
 }
 
+// Schritt-Geräusch, wenn ein Fuß aufsetzt (Bein ganz vorne: animT bei 0,25 / 0,75 Zyklen)
+let lastStep = -1, lastPlant = false;
+const stepPos = new THREE.Vector3();
+function footsteps(animT, s) {
+  if (reduceMotion) return;
+  const n = Math.floor(animT * 2 - 0.5);
+  if (n > lastStep && n >= 0 && s < 0.3) {
+    lastStep = n;
+    holder.getWorldPosition(stepPos).project(camera);
+    // außerhalb des Bilds leiser, je weiter weg desto leiser
+    const off = Math.max(0, Math.abs(stepPos.x) - 1);
+    step(stepPos.x * 0.7, Math.max(0, 1 - off * 1.5) * 0.8);
+  }
+  // letzter Schritt beim Anlehnen
+  if (!lastPlant && s > 0.55) {
+    lastPlant = true;
+    holder.getWorldPosition(stepPos).project(camera);
+    step(stepPos.x * 0.7, 0.45);
+  }
+}
+
 function loop() {
   cancelAnimationFrame(rafId);
   if (!running || document.hidden || !rig) return;
@@ -208,6 +230,7 @@ function loop() {
   turn.rotation.y = Math.PI + (-90 + (BASE_TURN + 90) * w) * Math.PI / 180;
   shadow.position.x = w * 2.5;
 
+  footsteps(animT, s);
   if (s > 0.82) markLeaned();
   renderer.render(scene, camera);
 }
