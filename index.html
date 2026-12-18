@@ -20,11 +20,20 @@
       <a href="#ueber"><span class="n">03</span><span data-en="About">Über mich</span></a>
       <a href="#kontakt"><span class="n">04</span><span data-en="Contact">Kontakt</span></a>
     </div>
+    <button class="music-btn" type="button" hidden aria-pressed="false"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span><span data-en="Music">Musik</span></button>
     <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de">DE</button><span aria-hidden="true">/</span><button type="button" data-lang="en">EN</button></div>
   </nav>
 
   <header class="hero" id="top">
     <div class="wall" aria-hidden="true"><span class="wall-hit"></span></div>
+    <div class="offer" hidden>
+      <p class="offer-q" data-en="Sound?">Mit Ton?</p>
+      <div class="offer-actions">
+        <button class="btn btn-solid" type="button" data-sound="on" data-en="Sound on">Ton an</button>
+        <button class="btn btn-line" type="button" data-sound="off" data-en="No sound">Ohne Ton</button>
+      </div>
+      <span class="offer-timer" aria-hidden="true"></span>
+    </div>
     <canvas id="stage" aria-label="3D-Modell von Lyvt, der von rechts ins Bild läuft und sich an den linken Rand lehnt"></canvas>
 
     <div class="intro">
@@ -238,10 +247,19 @@
 
   <footer class="footer">
     <div class="wrap footer-row">
-      <span>© 2026 Lyvt</span>
+      <span><a class="egg-link" href="/easteregg/">© 2026 Lyvt</a> · <button class="cookie-open" type="button" data-en="Cookie settings">Cookie-Einstellungen</button></span>
       <span data-en="3D model built in Blockbench · three.js (MIT) · Inter Tight, JetBrains Mono (OFL) · Not affiliated with Mojang or Microsoft">3D-Modell selbst gebaut in Blockbench · three.js (MIT) · Inter Tight, JetBrains Mono (OFL) · Nicht mit Mojang oder Microsoft verbunden</span>
     </div>
   </footer>
+
+  <div class="cookie" role="dialog" aria-labelledby="cookie-title" hidden>
+    <p class="cookie-title" id="cookie-title">Cookies</p>
+    <p class="cookie-text" data-en="This site uses no tracking or advertising cookies. The only thing stored, locally in your browser, is the language you picked.">Diese Seite nutzt keine Tracking- oder Werbe-Cookies. Gespeichert wird nur lokal in deinem Browser, welche Sprache du gewählt hast.</p>
+    <div class="cookie-actions">
+      <button class="btn btn-solid" type="button" data-consent="yes" data-en="Accept">Akzeptieren</button>
+      <button class="btn btn-line" type="button" data-consent="no" data-en="Decline">Ablehnen</button>
+    </div>
+  </div>
 
   <script type="module" src="js/i18n.js"></script>
   <script type="module" src="js/main.js"></script>

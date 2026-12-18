@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de" data-page="egg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lyvt – Easteregg</title>
+  <meta name="description" content="Du hast das Easteregg gefunden.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="preload" href="/assets/fonts/inter-tight-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="modulepreload" href="/vendor/three.module.min.js">
+</head>
+<body class="egg-page">
+  <nav class="nav">
+    <a class="brand" href="/"><canvas class="brand-head" width="8" height="8" aria-hidden="true"></canvas>Lyvt</a>
+    <a class="egg-back" href="/" data-en="← Back to the site">← Zurück zur Seite</a>
+    <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de">DE</button><span aria-hidden="true">/</span><button type="button" data-lang="en">EN</button></div>
+  </nav>
+
+  <main class="egg">
+    <canvas id="stage" aria-label="3D-Modell von Lyvt, der über sich erzählt und dabei gestikuliert"></canvas>
+
+    <div class="egg-talk">
+      <p class="label"><span data-en="Easter egg">Easteregg</span> — <span class="egg-count">00 / 00</span></p>
+      <p class="egg-line" aria-hidden="true"><span class="egg-text" data-en="Psst. Got a minute?">Psst. Hast du kurz Zeit?</span><span class="egg-cursor"></span></p>
+      <p class="sr-only" aria-live="polite" id="egg-live"></p>
+      <div class="egg-actions">
+        <button class="btn btn-solid" type="button" id="egg-play" data-en="Play (with sound)">Abspielen (mit Ton)</button>
+        <button class="btn btn-line" type="button" id="egg-next" hidden data-en="Next">Weiter</button>
+        <button class="btn btn-line" type="button" id="egg-again" hidden data-en="Again">Nochmal</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/i18n.js"></script>
+  <script type="module" src="/js/egg.js"></script>
+</body>
+</html>

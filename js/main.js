@@ -1,7 +1,8 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { loadRig } from './rig.js';
 import { walkBob } from './walk.js';
-import { step } from './steps.js';
+import { step, unlock } from './steps.js';
+import { startMusic, stopMusic, musicPlaying } from './lofi.js';
 
 const MODEL = 'assets/models/Lyvt_R15.bbmodel';
 const SKIN = 'assets/skins/Lyvt.png';
@@ -142,6 +143,7 @@ function resize() {
     shift = Math.max(shift, edge - v.x);
   }
   homeX = shift + 0.1;
+  computeOffer();
   startX = dist * tanH * camera.aspect + 14;
 }
 addEventListener('resize', resize);
@@ -162,7 +164,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && ru
 
 const clock = new THREE.Clock(false);
 const smooth = x => x * x * (3 - 2 * x);
-const pose = structuredClone(LEAN);
 let leaned = false;
 let rafId = 0;
 
@@ -176,27 +177,77 @@ function markLeaned() {
   const r = stage.getBoundingClientRect(), hr = hero.getBoundingClientRect();
   wallHit.parentElement.style.setProperty('--hit-y', `${r.top - hr.top + (1 - p.y) / 2 * r.height}px`);
   document.body.classList.add('leaned');
+  // Musik erst, wenn er lehnt: leise anfangen, langsam lauter
+  if (soundOn) setTimeout(() => { if (startMusic()) setMusicBtn(true); }, 500);
+}
+
+// Hält die rechte Hand zur Kamera hin, auf der Hand erscheint die Ton-Frage
+const OFFER = {
+  LowerTorso: [0, 0, 0],
+  UpperTorso: [2, 0, 0],
+  Head: [0, 0, 0],
+  RightUpperArm: [30, 0, 58],
+  RightLowerArm: [40, 0, 0],
+  RightHand: [0, 0, 0],
+  LeftUpperArm: [0, 0, -5],
+  LeftLowerArm: [8, 0, 0],
+  RightUpperLeg: [0, 0, 1.5],
+  LeftUpperLeg: [0, 0, -1.5],
+};
+const STOP = 0.7, STOP_DIST = 4;    // abbremsen + zur Kamera drehen
+const GO = 0.55, GO_DIST = 2.5;     // wieder losgehen
+const OFFER_WAIT = 9;               // ohne Auswahl geht er nach so vielen Sekunden ohne Ton weiter
+const OFFER_HAND = [6, 12.5, 0];    // Punkt auf der Handfläche (Ruhelage)
+
+let offerX = 0;
+function computeOffer() {
+  // holder so, dass die hingehaltene Hand genau in der Bildmitte ist
+  rig.update(0, 1, OFFER);
+  turn.rotation.y = Math.PI;
+  turn.position.set(0, 0, 0);
+  turn.updateMatrix();
+  offerX = -rig.point('RightHand', OFFER_HAND, new THREE.Vector3()).applyMatrix4(turn.matrix).x;
+}
+
+let soundOn = false;
+let phase = reduceMotion ? 'done' : 'in';
+let pt = 0, animT = 0, phaseX = 0;
+const pose = {};
+const offerEl = document.querySelector('.offer');
+const handV = new THREE.Vector3();
+
+function setPhase(p) { phase = p; pt = 0; phaseX = holder.position.x; }
+
+function chooseSound(on) {
+  if (phase !== 'offer') return;
+  if (on) { unlock(); soundOn = true; }
+  offerEl.classList.remove('show');
+  setTimeout(() => { offerEl.hidden = true; }, 400);
+  setPhase('go');
+}
+offerEl.querySelector('[data-sound="on"]').addEventListener('click', () => chooseSound(true));
+offerEl.querySelector('[data-sound="off"]').addEventListener('click', () => chooseSound(false));
+
+function placeOffer() {
+  rig.point('RightHand', OFFER_HAND, handV);
+  turn.localToWorld(handV).project(camera);
+  const r = stage.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+  offerEl.style.left = `${r.left - hr.left + (handV.x + 1) / 2 * r.width}px`;
+  offerEl.style.top = `${r.top - hr.top + (1 - handV.y) / 2 * r.height}px`;
 }
 
 // Schritt-Geräusch, wenn ein Fuß aufsetzt (Bein ganz vorne: animT bei 0,25 / 0,75 Zyklen)
-let lastStep = -1, lastPlant = false;
+let lastStep = Math.floor(-0.5);
 const stepPos = new THREE.Vector3();
-function footsteps(animT, s) {
-  if (reduceMotion) return;
+function stepSound(gain) {
+  holder.getWorldPosition(stepPos).project(camera);
+  // außerhalb des Bilds leiser, je weiter weg desto leiser
+  const off = Math.max(0, Math.abs(stepPos.x) - 1);
+  step(stepPos.x * 0.7, Math.max(0, 1 - off * 1.5) * gain);
+}
+function footsteps(w) {
   const n = Math.floor(animT * 2 - 0.5);
-  if (n > lastStep && n >= 0 && s < 0.3) {
-    lastStep = n;
-    holder.getWorldPosition(stepPos).project(camera);
-    // außerhalb des Bilds leiser, je weiter weg desto leiser
-    const off = Math.max(0, Math.abs(stepPos.x) - 1);
-    step(stepPos.x * 0.7, Math.max(0, 1 - off * 1.5) * 0.8);
-  }
-  // letzter Schritt beim Anlehnen
-  if (!lastPlant && s > 0.55) {
-    lastPlant = true;
-    holder.getWorldPosition(stepPos).project(camera);
-    step(stepPos.x * 0.7, 0.45);
-  }
+  if (n > lastStep) { lastStep = n; if (w < 0.35) stepSound(0.8); }
 }
 
 function loop() {
@@ -205,41 +256,90 @@ function loop() {
   rafId = requestAnimationFrame(loop);
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
+  pt += dt;
 
-  // Phasen: von rechts reinlaufen -> umdrehen + an die Kante lehnen -> lässig stehen
-  const walkDist = Math.max(0, startX - homeX - SETTLE_DIST);
-  const walkTime = walkDist / WALK_SPEED;
-  const tl = reduceMotion ? 1e9 : t - START_DELAY;
-  const walked = Math.min(Math.max(tl, 0), walkTime) * WALK_SPEED;
-  const s = Math.min(1, Math.max(0, (tl - walkTime) / SETTLE));
-  const w = smooth(s);
-  const animT = Math.max(tl, 0) * ANIM_RATE;
-
-  holder.position.x = startX - walked - SETTLE_DIST * smooth(Math.min(1, s * 1.4));
+  // Phasen: rein bis zur Mitte -> zur Kamera drehen, Hand hinhalten (Ton?) -> weiter nach links -> anlehnen
+  let w = 0, turnDeg = -90, target = OFFER, x = holder.position.x, s = 0;
+  switch (phase) {
+    case 'in':
+      if (pt < START_DELAY) break;
+      x -= WALK_SPEED * dt;
+      if (x <= offerX + STOP_DIST) { x = offerX + STOP_DIST; holder.position.x = x; setPhase('stop'); }
+      break;
+    case 'stop': {
+      s = Math.min(1, pt / STOP);
+      x = phaseX - STOP_DIST * Math.sin(s * Math.PI / 2);
+      w = smooth(s);
+      turnDeg = -90 * (1 - w);
+      if (s > 0.6 && !lastPlant1) { lastPlant1 = true; stepSound(0.45); }
+      if (s >= 1) { setPhase('offer'); offerEl.hidden = false; requestAnimationFrame(() => offerEl.classList.add('show')); }
+      break;
+    }
+    case 'offer':
+      w = 1; turnDeg = 0; x = offerX;
+      if (pt > OFFER_WAIT) chooseSound(false);
+      break;
+    case 'go': {
+      s = Math.min(1, pt / GO);
+      w = 1 - smooth(s);
+      turnDeg = -90 * smooth(s);
+      x = phaseX - GO_DIST * s * s;
+      if (s >= 1) setPhase('walk');
+      break;
+    }
+    case 'walk':
+      x -= WALK_SPEED * dt;
+      if (x <= homeX + SETTLE_DIST) { x = homeX + SETTLE_DIST; holder.position.x = x; setPhase('settle'); }
+      break;
+    case 'settle':
+    case 'done': {
+      s = phase === 'done' ? 1 : Math.min(1, pt / SETTLE);
+      w = smooth(s);
+      target = LEAN;
+      turnDeg = -90 + (BASE_TURN + 90) * w;
+      x = phase === 'done' ? homeX : phaseX - SETTLE_DIST * smooth(Math.min(1, s * 1.4));
+      if (s > 0.55 && !lastPlant2 && phase === 'settle') { lastPlant2 = true; stepSound(0.45); }
+      if (s > 0.82) markLeaned();
+      if (s >= 1) phase = 'done';
+      break;
+    }
+  }
+  if (phase === 'in' && pt < START_DELAY) x = startX;
+  holder.position.x = x;
+  animT += dt * ANIM_RATE * (1 - w);
 
   // Idle: Kopf folgt leicht der Maus, ruhiges Atmen
   look.x += (look.tx - look.x) * (1 - Math.pow(0.02, dt));
   look.y += (look.ty - look.y) * (1 - Math.pow(0.02, dt));
   const breathe = Math.sin(t * 1.6);
-  pose.Head = [LEAN.Head[0] + look.y * 10, LEAN.Head[1] - look.x * 22, LEAN.Head[2]];
-  pose.UpperTorso = [LEAN.UpperTorso[0] + breathe * 0.5, LEAN.UpperTorso[1], LEAN.UpperTorso[2]];
-  pose.LeftUpperArm = [LEAN.LeftUpperArm[0], LEAN.LeftUpperArm[1], LEAN.LeftUpperArm[2] - breathe * 1.2];
+  Object.assign(pose, target);
+  if (target === LEAN) {
+    pose.Head = [LEAN.Head[0] + look.y * 10, LEAN.Head[1] - look.x * 22, LEAN.Head[2]];
+    pose.UpperTorso = [LEAN.UpperTorso[0] + breathe * 0.5, LEAN.UpperTorso[1], LEAN.UpperTorso[2]];
+    pose.LeftUpperArm = [LEAN.LeftUpperArm[0], LEAN.LeftUpperArm[1], LEAN.LeftUpperArm[2] - breathe * 1.2];
+  } else {
+    pose.Head = [look.y * 8, -look.x * 16, 0];
+    pose.UpperTorso = [OFFER.UpperTorso[0] + breathe * 0.5, 0, 0];
+    pose.RightUpperArm = [OFFER.RightUpperArm[0] + breathe * 0.8, OFFER.RightUpperArm[1], OFFER.RightUpperArm[2]];
+  }
   rig.update(animT, w, pose);
 
   turn.position.y = (1 - w) * walkBob(animT * 360);
-  turn.rotation.y = Math.PI + (-90 + (BASE_TURN + 90) * w) * Math.PI / 180;
-  shadow.position.x = w * 2.5;
+  turn.rotation.y = Math.PI + turnDeg * Math.PI / 180;
+  shadow.position.x = target === LEAN ? w * 2.5 : 0;
+  turn.updateMatrixWorld();
+  if (phase === 'offer') placeOffer();
 
-  footsteps(animT, s);
-  if (s > 0.82) markLeaned();
+  footsteps(w);
   renderer.render(scene, camera);
 }
+let lastPlant1 = false, lastPlant2 = false;
 
 loadRig(MODEL).then(r => {
   rig = r;
   turn.add(rig.object);
   resize();
-  holder.position.x = startX;
+  holder.position.x = phase === 'done' ? homeX : startX;
   document.body.classList.add('stage-ready');
   clock.start();
   loop();
@@ -267,3 +367,53 @@ menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open'))
 document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 matchMedia('(min-width: 821px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+/* ------------------------------------------------------------ Cookie-Hinweis */
+
+const cookie = document.querySelector('.cookie');
+function showCookie() {
+  cookie.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => cookie.classList.add('show')));
+}
+function hideCookie() {
+  cookie.classList.remove('show');
+  setTimeout(() => { if (!cookie.classList.contains('show')) cookie.hidden = true; }, 600);
+}
+for (const b of cookie.querySelectorAll('[data-consent]')) b.addEventListener('click', () => {
+  const yes = b.dataset.consent === 'yes';
+  try {
+    localStorage.setItem('consent', yes ? 'yes' : 'no');
+    if (yes) localStorage.setItem('lang', document.documentElement.lang);
+    else localStorage.removeItem('lang');
+  } catch {}
+  hideCookie();
+});
+document.querySelector('.cookie-open').addEventListener('click', showCookie);
+
+let consent = null;
+try { consent = localStorage.getItem('consent'); } catch {}
+// erst zeigen, wenn er sich angelehnt hat, damit nichts den Auftritt stört
+if (!consent) {
+  const wait = () => document.body.classList.contains('leaned') ? setTimeout(showCookie, 1200) : setTimeout(wait, 250);
+  wait();
+}
+
+/* ------------------------------------------------------------ Musik an/aus */
+
+const musicBtn = document.querySelector('.music-btn');
+let wantMusic = false;
+function setMusicBtn(on) {
+  wantMusic = on;
+  musicBtn.hidden = false;
+  musicBtn.setAttribute('aria-pressed', String(on));
+}
+musicBtn.addEventListener('click', () => {
+  if (musicPlaying()) { stopMusic(); setMusicBtn(false); }
+  else { unlock(); setTimeout(() => setMusicBtn(startMusic(4)), 50); }
+});
+// im Hintergrund-Tab pausieren, beim Zurückkommen sanft wieder einblenden
+document.addEventListener('visibilitychange', () => {
+  if (!wantMusic) return;
+  if (document.hidden) stopMusic(0.3);
+  else startMusic(3);
+});

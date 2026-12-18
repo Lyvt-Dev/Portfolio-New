@@ -12,6 +12,13 @@ const META = {
   },
 };
 
+// Unterseiten (z. B. das Easteregg) bringen eigenen Titel/Beschreibung mit
+const PAGE = document.documentElement.dataset.page;
+if (PAGE === 'egg') {
+  META.de = { title: 'Lyvt – Easteregg', description: 'Du hast das Easteregg gefunden.', stage: '3D-Modell von Lyvt, der über sich erzählt und dabei gestikuliert' };
+  META.en = { title: 'Lyvt – Easter egg', description: 'You found the easter egg.', stage: '3D model of Lyvt talking about himself and gesturing' };
+}
+
 const els = [...document.querySelectorAll('[data-en]')];
 for (const el of els) el.dataset.de = el.textContent;
 const buttons = [...document.querySelectorAll('.lang button')];
@@ -22,9 +29,11 @@ export function setLang(lang) {
   document.documentElement.lang = lang;
   document.title = META[lang].title;
   document.querySelector('meta[name="description"]').content = META[lang].description;
-  document.querySelector('#stage').setAttribute('aria-label', META[lang].stage);
+  document.querySelector('#stage')?.setAttribute('aria-label', META[lang].stage);
   for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
-  try { localStorage.setItem('lang', lang); } catch {}
+  // Sprachwahl nur merken, wenn der Cookie-Hinweis nicht abgelehnt wurde
+  document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
+  try { if (localStorage.getItem('consent') !== 'no') localStorage.setItem('lang', lang); } catch {}
 }
 
 let saved = null;

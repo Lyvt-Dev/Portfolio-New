@@ -21,6 +21,15 @@ init();
 // Klickt/tippt jemand während er noch läuft, sind die restlichen Schritte hörbar
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => ctx?.resume().catch(() => {}), { once: true, capture: true });
 
+// Für andere Module (Musik): AudioContext, sobald der Browser Ton erlaubt
+export function audio() { return ctx && ctx.state === 'running' ? ctx : null; }
+
+// Im Klick-Handler aufrufen: dann darf der Browser Ton abspielen
+export function unlock() {
+  init();
+  ctx?.resume().catch(() => {});
+}
+
 // pan: -1 links … 1 rechts, gain: Lautstärke 0…1
 export function step(pan = 0, gain = 1) {
   if (!ctx || ctx.state !== 'running') return;
@@ -61,4 +70,25 @@ export function step(pan = 0, gain = 1) {
     s.start(t0, Math.random() * 0.25);
     s.stop(t0 + len + 0.02);
   }
+}
+
+// Sprech-Blip (wie in Spielen ohne Sprachausgabe): kurzer weicher Ton pro Silbe
+export function blip(pitch = 1, gain = 1) {
+  if (!ctx || ctx.state !== 'running') return;
+  const t = ctx.currentTime + 0.005;
+  const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+  const f = 190 * pitch;
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(f * 1.06, t);
+  o.frequency.exponentialRampToValueAtTime(f, t + 0.05);
+  o2.type = 'sine';
+  o2.frequency.value = f * 2.01;
+  lp.type = 'lowpass';
+  lp.frequency.value = 1800;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.16 * gain, t + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+  o.connect(lp); o2.connect(lp); lp.connect(g).connect(out);
+  o.start(t); o2.start(t);
+  o.stop(t + 0.09); o2.stop(t + 0.09);
 }
