@@ -257,3 +257,15 @@ a.row:hover .row-go { transform: translate(3px, -3px); }
   html { scroll-behavior: auto; }
   .fact, .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Sprachumschalter */
+.lang { display: flex; align-items: center; gap: 6px; margin-left: 40px; font: 400 12px var(--mono); color: var(--fg-3); }
+.lang button {
+  font: inherit; letter-spacing: 0.04em; color: var(--fg-3);
+  background: none; border: 0; padding: 4px 2px; cursor: pointer;
+  transition: color 0.2s;
+}
+.lang button:hover { color: var(--fg-2); }
+.lang button[aria-pressed="true"] { color: var(--fg); text-decoration: underline; text-underline-offset: 5px; }
+.nav-links { margin-left: auto; }
+@media (max-width: 820px) { .lang { margin-left: 20px; } }

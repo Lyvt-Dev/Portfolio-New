@@ -14,11 +14,12 @@
   <nav class="nav">
     <a class="brand" href="#top"><canvas class="brand-head" width="8" height="8" aria-hidden="true"></canvas>Lyvt</a>
     <div class="nav-links">
-      <a href="#projekte"><span class="n">01</span>Projekte</a>
+      <a href="#projekte"><span class="n">01</span><span data-en="Projects">Projekte</span></a>
       <a href="#stack"><span class="n">02</span>Stack</a>
-      <a href="#ueber"><span class="n">03</span>Über mich</a>
-      <a href="#kontakt"><span class="n">04</span>Kontakt</a>
+      <a href="#ueber"><span class="n">03</span><span data-en="About">Über mich</span></a>
+      <a href="#kontakt"><span class="n">04</span><span data-en="Contact">Kontakt</span></a>
     </div>
+    <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de">DE</button><span aria-hidden="true">/</span><button type="button" data-lang="en">EN</button></div>
   </nav>
 
   <header class="hero" id="top">
@@ -26,21 +27,21 @@
     <canvas id="stage" aria-label="3D-Modell von Lyvt, der von rechts ins Bild läuft und sich an den linken Rand lehnt"></canvas>
 
     <div class="intro">
-      <p class="intro-kicker fact" style="--i:0">Developer &amp; 3D-Modeler — Deutschland</p>
+      <p class="intro-kicker fact" style="--i:0" data-en="Developer &amp; 3D modeler — Germany">Developer &amp; 3D-Modeler — Deutschland</p>
       <h1 class="intro-name fact" style="--i:1">Lyvt</h1>
-      <p class="intro-lead fact" style="--i:2">Ich baue Minecraft-Plugins, Launcher, Engines in Rust, Apps und Spiele und modelliere Charaktere in Blockbench.</p>
+      <p class="intro-lead fact" style="--i:2" data-en="I build Minecraft plugins, launchers, engines in Rust, apps and games, and I model characters in Blockbench.">Ich baue Minecraft-Plugins, Launcher, Engines in Rust, Apps und Spiele und modelliere Charaktere in Blockbench.</p>
 
       <dl class="facts">
-        <div class="fact" style="--i:3"><dt>Sprachen</dt><dd>Rust, Java, C++, TypeScript, Kotlin</dd></div>
-        <div class="fact" style="--i:4"><dt>Fokus</dt><dd>Minecraft: Server, Clients, Launcher</dd></div>
-        <div class="fact" style="--i:5"><dt>Modeling</dt><dd>Modelle, Rigs, Animationen in Blockbench</dd></div>
-        <div class="fact" style="--i:6"><dt>GitHub</dt><dd>seit 2023, 39 Repos</dd></div>
+        <div class="fact" style="--i:3"><dt data-en="Languages">Sprachen</dt><dd>Rust, Java, C++, TypeScript, Kotlin</dd></div>
+        <div class="fact" style="--i:4"><dt data-en="Focus">Fokus</dt><dd data-en="Minecraft: servers, clients, launchers">Minecraft: Server, Clients, Launcher</dd></div>
+        <div class="fact" style="--i:5"><dt>Modeling</dt><dd data-en="Models, rigs, animations in Blockbench">Modelle, Rigs, Animationen in Blockbench</dd></div>
+        <div class="fact" style="--i:6"><dt>GitHub</dt><dd data-en="since 2023, 39 repos">seit 2023, 39 Repos</dd></div>
         <div class="fact" style="--i:7"><dt>Setup</dt><dd>NixOS + Hyprland</dd></div>
-        <div class="fact" style="--i:8"><dt>Clan</dt><dd>Co-Owner, Coconut Clan</dd></div>
+        <div class="fact" style="--i:8"><dt>Clan</dt><dd data-en="Co-owner, Coconut Clan">Co-Owner, Coconut Clan</dd></div>
       </dl>
 
       <div class="intro-actions fact" style="--i:9">
-        <a class="btn btn-solid" href="#projekte">Projekte ansehen</a>
+        <a class="btn btn-solid" href="#projekte" data-en="View projects">Projekte ansehen</a>
         <a class="btn btn-line" href="https://github.com/Lyvt-Dev" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
@@ -52,8 +53,8 @@
     <section class="section" id="projekte">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="label">01 — Projekte</p>
-          <h2>Woran ich arbeite</h2>
+          <p class="label" data-en="01 — Projects">01 — Projekte</p>
+          <h2 data-en="What I work on">Woran ich arbeite</h2>
         </header>
 
         <ol class="work">
@@ -61,7 +62,7 @@
             <a class="row" href="https://github.com/Lyvt-Dev/horizon" target="_blank" rel="noopener">
               <span class="row-n">01</span>
               <span class="row-title">Horizon</span>
-              <span class="row-desc">Minecraft: Java Edition 26.3, von Grund auf in Rust neu geschrieben und mit 281 Differential-Harnesses gegen Vanilla geprüft.</span>
+              <span class="row-desc" data-en="Minecraft: Java Edition 26.3, rewritten from scratch in Rust and checked against vanilla with 281 differential harnesses.">Minecraft: Java Edition 26.3, von Grund auf in Rust neu geschrieben und mit 281 Differential-Harnesses gegen Vanilla geprüft.</span>
               <span class="row-meta">Rust<br>Engine</span>
               <span class="row-go" aria-hidden="true">↗</span>
             </a>
@@ -70,7 +71,7 @@
             <a class="row" href="https://github.com/coconutclient/CoconutLauncher" target="_blank" rel="noopener">
               <span class="row-n">02</span>
               <span class="row-title">Coconut Client</span>
-              <span class="row-desc">Eigener Minecraft-Launcher mit Shop und Cosmetics-Mod. Dazu die Website des Coconut Clans mit 3D-Modellen aus Blockbench.</span>
+              <span class="row-desc" data-en="My own Minecraft launcher with a shop and a cosmetics mod. Plus the Coconut Clan website with 3D models from Blockbench.">Eigener Minecraft-Launcher mit Shop und Cosmetics-Mod. Dazu die Website des Coconut Clans mit 3D-Modellen aus Blockbench.</span>
               <span class="row-meta">Tauri<br>Launcher</span>
               <span class="row-go" aria-hidden="true">↗</span>
             </a>
@@ -79,7 +80,7 @@
             <div class="row">
               <span class="row-n">03</span>
               <span class="row-title">Hanami Anticheat</span>
-              <span class="row-desc">Anticheat für Paper und Folia mit 44 Checks für Kampf, Bewegung und Spieler, plus eigener GUI für Logs und Einstellungen.</span>
+              <span class="row-desc" data-en="Anticheat for Paper and Folia with 44 checks for combat, movement and players, plus its own GUI for logs and settings.">Anticheat für Paper und Folia mit 44 Checks für Kampf, Bewegung und Spieler, plus eigener GUI für Logs und Einstellungen.</span>
               <span class="row-meta">Java<br>Plugin</span>
               <span class="row-go" aria-hidden="true"></span>
             </div>
@@ -88,7 +89,7 @@
             <div class="row">
               <span class="row-n">04</span>
               <span class="row-title">HanamiCore</span>
-              <span class="row-desc">Core-Plugin für mein neuestes Projekt, das noch nicht released ist. Viele Features in einem Plugin, gebaut für Folia.</span>
+              <span class="row-desc" data-en="Core plugin for my newest project, which is not released yet. Lots of features in one plugin, built for Folia.">Core-Plugin für mein neuestes Projekt, das noch nicht released ist. Viele Features in einem Plugin, gebaut für Folia.</span>
               <span class="row-meta">Java<br>Folia</span>
               <span class="row-go" aria-hidden="true"></span>
             </div>
@@ -96,8 +97,8 @@
           <li class="reveal">
             <div class="row">
               <span class="row-n">05</span>
-              <span class="row-title">3D-Modelle</span>
-              <span class="row-desc">Minecraft-Charaktere als 1:1-Modelle mit 3D-Skin-Layern, R6- und R15-Rigs, Posen und Walk-Animationen. Auch das Modell oben auf dieser Seite.</span>
+              <span class="row-title" data-en="3D models">3D-Modelle</span>
+              <span class="row-desc" data-en="Minecraft characters as 1:1 models with 3D skin layers, R6 and R15 rigs, poses and walk animations. Including the model at the top of this page.">Minecraft-Charaktere als 1:1-Modelle mit 3D-Skin-Layern, R6- und R15-Rigs, Posen und Walk-Animationen. Auch das Modell oben auf dieser Seite.</span>
               <span class="row-meta">Blockbench<br>3D</span>
               <span class="row-go" aria-hidden="true"></span>
             </div>
@@ -106,7 +107,7 @@
             <a class="row" href="https://github.com/Lyvt-Dev/Wisp-Client" target="_blank" rel="noopener">
               <span class="row-n">06</span>
               <span class="row-title">Wisp Client</span>
-              <span class="row-desc">Minecraft-Client in Rust mit eigener Engine und Modulen wie Head-Glow.</span>
+              <span class="row-desc" data-en="Minecraft client in Rust with its own engine and modules like head glow.">Minecraft-Client in Rust mit eigener Engine und Modulen wie Head-Glow.</span>
               <span class="row-meta">Rust<br>Client</span>
               <span class="row-go" aria-hidden="true">↗</span>
             </a>
@@ -115,7 +116,7 @@
             <a class="row" href="https://github.com/Lyvt-Dev/RobBench" target="_blank" rel="noopener">
               <span class="row-n">07</span>
               <span class="row-title">RobBench</span>
-              <span class="row-desc">Wie Blockbench, nur für Roblox-Animationen.</span>
+              <span class="row-desc" data-en="Like Blockbench, but for Roblox animations.">Wie Blockbench, nur für Roblox-Animationen.</span>
               <span class="row-meta">C++<br>Tool</span>
               <span class="row-go" aria-hidden="true">↗</span>
             </a>
@@ -124,7 +125,7 @@
             <div class="row">
               <span class="row-n">08</span>
               <span class="row-title">Soundly</span>
-              <span class="row-desc">Musik-Player für Android mit Playlists, eigenen Covern und Equalizer, dazu eine Desktop-Version in Rust und GTK4.</span>
+              <span class="row-desc" data-en="Music player for Android with playlists, custom covers and an equalizer, plus a desktop version in Rust and GTK4.">Musik-Player für Android mit Playlists, eigenen Covern und Equalizer, dazu eine Desktop-Version in Rust und GTK4.</span>
               <span class="row-meta">Kotlin<br>App</span>
               <span class="row-go" aria-hidden="true"></span>
             </div>
@@ -133,7 +134,7 @@
             <a class="row" href="https://github.com/Lyvt-Dev/ClanPlus" target="_blank" rel="noopener">
               <span class="row-n">09</span>
               <span class="row-title">ClanPlus</span>
-              <span class="row-desc">Komplett anpassbares Clan-Plugin mit Minecraft-Farbcodes für Clan-Namen.</span>
+              <span class="row-desc" data-en="Fully customizable clan plugin with Minecraft color codes for clan names.">Komplett anpassbares Clan-Plugin mit Minecraft-Farbcodes für Clan-Namen.</span>
               <span class="row-meta">Java<br>Plugin</span>
               <span class="row-go" aria-hidden="true">↗</span>
             </a>
@@ -146,60 +147,60 @@
       <div class="wrap">
         <header class="section-head reveal">
           <p class="label">02 — Stack</p>
-          <h2>Mein Inventar</h2>
-          <p class="section-sub">Fahr über ein Feld, um zu sehen, wofür ich es benutze.</p>
+          <h2 data-en="My inventory">Mein Inventar</h2>
+          <p class="section-sub" data-en="Hover over a slot to see what I use it for.">Fahr über ein Feld, um zu sehen, wofür ich es benutze.</p>
         </header>
         <div class="inv reveal">
           <div class="inv-row">
-            <h3>Sprachen <span class="inv-count">07</span></h3>
+            <h3><span data-en="Languages">Sprachen</span> <span class="inv-count">07</span></h3>
             <ul class="slots">
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/rust.svg)"></i><span class="slot-name">Rust</span><span class="tip" role="tooltip"><b>Rust</b><em>Horizon, Wisp Client, SandBot, Soundly Desktop</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/openjdk.svg)"></i><span class="slot-name">Java</span><span class="tip" role="tooltip"><b>Java</b><em>Hanami Anticheat, HanamiCore, ClanPlus</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/cplusplus.svg)"></i><span class="slot-name">C++</span><span class="tip" role="tooltip"><b>C++</b><em>RobBench und Desktop-Tools</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/typescript.svg)"></i><span class="slot-name">TypeScript</span><span class="tip" role="tooltip"><b>TypeScript</b><em>Dependency Guardian, uptime-kit</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/kotlin.svg)"></i><span class="slot-name">Kotlin</span><span class="tip" role="tooltip"><b>Kotlin</b><em>Soundly für Android</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/javascript.svg)"></i><span class="slot-name">JavaScript</span><span class="tip" role="tooltip"><b>JavaScript</b><em>Diese Seite und die Coconut-Clan-Website</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/godotengine.svg)"></i><span class="slot-name">GDScript</span><span class="tip" role="tooltip"><b>GDScript</b><em>Memories, mein Godot-Spiel</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/rust.svg)"></i><span class="slot-name">Rust</span><span class="tip" role="tooltip"><b>Rust</b><em data-en="Horizon, Wisp Client, SandBot, Soundly Desktop">Horizon, Wisp Client, SandBot, Soundly Desktop</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/openjdk.svg)"></i><span class="slot-name">Java</span><span class="tip" role="tooltip"><b>Java</b><em data-en="Hanami Anticheat, HanamiCore, ClanPlus">Hanami Anticheat, HanamiCore, ClanPlus</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/cplusplus.svg)"></i><span class="slot-name">C++</span><span class="tip" role="tooltip"><b>C++</b><em data-en="RobBench and desktop tools">RobBench und Desktop-Tools</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/typescript.svg)"></i><span class="slot-name">TypeScript</span><span class="tip" role="tooltip"><b>TypeScript</b><em data-en="Dependency Guardian, uptime-kit">Dependency Guardian, uptime-kit</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/kotlin.svg)"></i><span class="slot-name">Kotlin</span><span class="tip" role="tooltip"><b>Kotlin</b><em data-en="Soundly for Android">Soundly für Android</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/javascript.svg)"></i><span class="slot-name">JavaScript</span><span class="tip" role="tooltip"><b>JavaScript</b><em data-en="This site and the Coconut Clan website">Diese Seite und die Coconut-Clan-Website</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/godotengine.svg)"></i><span class="slot-name">GDScript</span><span class="tip" role="tooltip"><b>GDScript</b><em data-en="Memories, my Godot game">Memories, mein Godot-Spiel</em></span></li>
             </ul>
           </div>
           <div class="inv-row">
-            <h3>Minecraft <span class="inv-count">05</span></h3>
+            <h3><span data-en="Minecraft">Minecraft</span> <span class="inv-count">05</span></h3>
             <ul class="slots">
-              <li class="slot" tabindex="0"><i class="mono">P</i><span class="slot-name">Paper</span><span class="tip" role="tooltip"><b>Paper</b><em>Plugins für Paper-Server</em></span></li>
-              <li class="slot" tabindex="0"><i class="mono">F</i><span class="slot-name">Folia</span><span class="tip" role="tooltip"><b>Folia</b><em>HanamiCore und Hanami Anticheat, multithreaded</em></span></li>
-              <li class="slot" tabindex="0"><i class="mono">PE</i><span class="slot-name">PacketEvents</span><span class="tip" role="tooltip"><b>PacketEvents</b><em>Pakete für die Anticheat-Checks</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/block.svg)"></i><span class="slot-name">Resource Packs</span><span class="tip" role="tooltip"><b>Resource Packs</b><em>Weihnachts-PvP-Pack, Sakura-GUI für HanamiCore</em></span></li>
-              <li class="slot" tabindex="0"><i class="mono">az</i><span class="slot-name">azalea</span><span class="tip" role="tooltip"><b>azalea</b><em>SandBot, ein headless Minecraft-Bot in Rust</em></span></li>
+              <li class="slot" tabindex="0"><i class="mono">P</i><span class="slot-name">Paper</span><span class="tip" role="tooltip"><b>Paper</b><em data-en="Plugins for Paper servers">Plugins für Paper-Server</em></span></li>
+              <li class="slot" tabindex="0"><i class="mono">F</i><span class="slot-name">Folia</span><span class="tip" role="tooltip"><b>Folia</b><em data-en="HanamiCore and Hanami Anticheat, multithreaded">HanamiCore und Hanami Anticheat, multithreaded</em></span></li>
+              <li class="slot" tabindex="0"><i class="mono">PE</i><span class="slot-name">PacketEvents</span><span class="tip" role="tooltip"><b>PacketEvents</b><em data-en="Packets for the anticheat checks">Pakete für die Anticheat-Checks</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/block.svg)"></i><span class="slot-name">Resource Packs</span><span class="tip" role="tooltip"><b>Resource Packs</b><em data-en="Christmas PvP pack, Sakura GUI for HanamiCore">Weihnachts-PvP-Pack, Sakura-GUI für HanamiCore</em></span></li>
+              <li class="slot" tabindex="0"><i class="mono">az</i><span class="slot-name">azalea</span><span class="tip" role="tooltip"><b>azalea</b><em data-en="SandBot, a headless Minecraft bot in Rust">SandBot, ein headless Minecraft-Bot in Rust</em></span></li>
             </ul>
           </div>
           <div class="inv-row">
-            <h3>Apps &amp; Web <span class="inv-count">06</span></h3>
+            <h3><span data-en="Apps &amp; Web">Apps &amp; Web</span> <span class="inv-count">06</span></h3>
             <ul class="slots">
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/tauri.svg)"></i><span class="slot-name">Tauri</span><span class="tip" role="tooltip"><b>Tauri</b><em>Coconut Client Launcher</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/jetpackcompose.svg)"></i><span class="slot-name">Compose</span><span class="tip" role="tooltip"><b>Compose</b><em>Soundly für Android</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/gtk.svg)"></i><span class="slot-name">GTK4</span><span class="tip" role="tooltip"><b>GTK4</b><em>Soundly Desktop</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/threedotjs.svg)"></i><span class="slot-name">three.js</span><span class="tip" role="tooltip"><b>three.js</b><em>3D auf dieser Seite und der Clan-Website</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/html5.svg)"></i><span class="slot-name">HTML</span><span class="tip" role="tooltip"><b>HTML</b><em>Websites, komplett handgeschrieben</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/css.svg)"></i><span class="slot-name">CSS</span><span class="tip" role="tooltip"><b>CSS</b><em>Layouts und Animationen ohne Framework</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/tauri.svg)"></i><span class="slot-name">Tauri</span><span class="tip" role="tooltip"><b>Tauri</b><em data-en="Coconut Client launcher">Coconut Client Launcher</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/jetpackcompose.svg)"></i><span class="slot-name">Compose</span><span class="tip" role="tooltip"><b>Compose</b><em data-en="Soundly for Android">Soundly für Android</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/gtk.svg)"></i><span class="slot-name">GTK4</span><span class="tip" role="tooltip"><b>GTK4</b><em data-en="Soundly Desktop">Soundly Desktop</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/threedotjs.svg)"></i><span class="slot-name">three.js</span><span class="tip" role="tooltip"><b>three.js</b><em data-en="3D on this site and the clan website">3D auf dieser Seite und der Clan-Website</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/html5.svg)"></i><span class="slot-name">HTML</span><span class="tip" role="tooltip"><b>HTML</b><em data-en="Websites, written entirely by hand">Websites, komplett handgeschrieben</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/css.svg)"></i><span class="slot-name">CSS</span><span class="tip" role="tooltip"><b>CSS</b><em data-en="Layouts and animations without a framework">Layouts und Animationen ohne Framework</em></span></li>
             </ul>
           </div>
           <div class="inv-row">
-            <h3>Modeling <span class="inv-count">04</span></h3>
+            <h3><span data-en="Modeling">Modeling</span> <span class="inv-count">04</span></h3>
             <ul class="slots">
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/blockbench.svg)"></i><span class="slot-name">Blockbench</span><span class="tip" role="tooltip"><b>Blockbench</b><em>Alle meine 3D-Modelle</em></span></li>
-              <li class="slot" tabindex="0"><i class="mono">3D</i><span class="slot-name">3D-Skin-Layer</span><span class="tip" role="tooltip"><b>3D-Skin-Layer</b><em>Skin-Overlays als echte 3D-Pixel</em></span></li>
-              <li class="slot" tabindex="0"><i class="mono">R15</i><span class="slot-name">Rigs</span><span class="tip" role="tooltip"><b>Rigs</b><em>R6- und R15-Rigs für Posen und Animationen</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/keyframe.svg)"></i><span class="slot-name">Animationen</span><span class="tip" role="tooltip"><b>Animationen</b><em>Walk-Animation wie hier oben</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/blockbench.svg)"></i><span class="slot-name">Blockbench</span><span class="tip" role="tooltip"><b>Blockbench</b><em data-en="All my 3D models">Alle meine 3D-Modelle</em></span></li>
+              <li class="slot" tabindex="0"><i class="mono">3D</i><span class="slot-name" data-en="3D skin layers">3D-Skin-Layer</span><span class="tip" role="tooltip"><b data-en="3D skin layers">3D-Skin-Layer</b><em data-en="Skin overlays as real 3D pixels">Skin-Overlays als echte 3D-Pixel</em></span></li>
+              <li class="slot" tabindex="0"><i class="mono">R15</i><span class="slot-name">Rigs</span><span class="tip" role="tooltip"><b>Rigs</b><em data-en="R6 and R15 rigs for poses and animations">R6- und R15-Rigs für Posen und Animationen</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/keyframe.svg)"></i><span class="slot-name" data-en="Animations">Animationen</span><span class="tip" role="tooltip"><b data-en="Animations">Animationen</b><em data-en="Walk animation like the one up top">Walk-Animation wie hier oben</em></span></li>
             </ul>
           </div>
           <div class="inv-row">
-            <h3>Tools <span class="inv-count">05</span></h3>
+            <h3><span data-en="Tools">Tools</span> <span class="inv-count">05</span></h3>
             <ul class="slots">
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/nixos.svg)"></i><span class="slot-name">NixOS</span><span class="tip" role="tooltip"><b>NixOS</b><em>Mein Daily Driver, Builds reproduzierbar</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/hyprland.svg)"></i><span class="slot-name">Hyprland</span><span class="tip" role="tooltip"><b>Hyprland</b><em>Eigener Desktop mit Quickshell</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/gradle.svg)"></i><span class="slot-name">Gradle</span><span class="tip" role="tooltip"><b>Gradle</b><em>Builds für alle Plugins</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/git.svg)"></i><span class="slot-name">Git</span><span class="tip" role="tooltip"><b>Git</b><em>Alles versioniert, alles auf GitHub</em></span></li>
-              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/godotengine.svg)"></i><span class="slot-name">Godot</span><span class="tip" role="tooltip"><b>Godot</b><em>Spiele und Prototypen</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/nixos.svg)"></i><span class="slot-name">NixOS</span><span class="tip" role="tooltip"><b>NixOS</b><em data-en="My daily driver, reproducible builds">Mein Daily Driver, Builds reproduzierbar</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/hyprland.svg)"></i><span class="slot-name">Hyprland</span><span class="tip" role="tooltip"><b>Hyprland</b><em data-en="Custom desktop with Quickshell">Eigener Desktop mit Quickshell</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/gradle.svg)"></i><span class="slot-name">Gradle</span><span class="tip" role="tooltip"><b>Gradle</b><em data-en="Builds for all plugins">Builds für alle Plugins</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/git.svg)"></i><span class="slot-name">Git</span><span class="tip" role="tooltip"><b>Git</b><em data-en="Everything versioned, everything on GitHub">Alles versioniert, alles auf GitHub</em></span></li>
+              <li class="slot" tabindex="0"><i class="ico" style="--icon:url(assets/icons/godotengine.svg)"></i><span class="slot-name">Godot</span><span class="tip" role="tooltip"><b>Godot</b><em data-en="Games and prototypes">Spiele und Prototypen</em></span></li>
             </ul>
           </div>
         </div>
@@ -209,26 +210,26 @@
     <section class="section" id="ueber">
       <div class="wrap about">
         <header class="section-head reveal">
-          <p class="label">03 — Über mich</p>
-          <h2>Ich baue Sachen, die ich selbst benutzen will.</h2>
+          <p class="label" data-en="03 — About">03 — Über mich</p>
+          <h2 data-en="I build things I want to use myself.">Ich baue Sachen, die ich selbst benutzen will.</h2>
         </header>
         <div class="about-text reveal">
-          <p>Angefangen hat alles mit Minecraft. Erst Plugins für eigene Server, dann Clients, Launcher und irgendwann eine komplette Neuentwicklung des Spiels in Rust. Mir ist wichtig, dass Sachen schnell laufen und sauber aussehen, bis auf den Pixel.</p>
-          <p>Nebenbei entstehen Apps, Bots, Tools und kleine Spiele. Mein Rechner läuft auf NixOS, und wenn ich nicht code, modelliere ich in Blockbench: Charaktere, Rigs und Animationen. Das Modell oben ist auch selbst gebaut.</p>
+          <p data-en="It all started with Minecraft. First plugins for my own servers, then clients, launchers and eventually a complete rewrite of the game in Rust. I care about things running fast and looking clean, down to the pixel.">Angefangen hat alles mit Minecraft. Erst Plugins für eigene Server, dann Clients, Launcher und irgendwann eine komplette Neuentwicklung des Spiels in Rust. Mir ist wichtig, dass Sachen schnell laufen und sauber aussehen, bis auf den Pixel.</p>
+          <p data-en="On the side I make apps, bots, tools and small games. My machine runs NixOS, and when I am not coding I model in Blockbench: characters, rigs and animations. The model at the top is mine too.">Nebenbei entstehen Apps, Bots, Tools und kleine Spiele. Mein Rechner läuft auf NixOS, und wenn ich nicht code, modelliere ich in Blockbench: Charaktere, Rigs und Animationen. Das Modell oben ist auch selbst gebaut.</p>
         </div>
         <dl class="stats reveal">
-          <div><dt>39</dt><dd>Repos auf GitHub</dd></div>
-          <div><dt>44</dt><dd>Checks im Anticheat</dd></div>
-          <div><dt>281</dt><dd>Vanilla-Tests für Horizon</dd></div>
-          <div><dt>5</dt><dd>Sprachen im Alltag</dd></div>
+          <div><dt>39</dt><dd data-en="Repos on GitHub">Repos auf GitHub</dd></div>
+          <div><dt>44</dt><dd data-en="Checks in the anticheat">Checks im Anticheat</dd></div>
+          <div><dt>281</dt><dd data-en="Vanilla tests for Horizon">Vanilla-Tests für Horizon</dd></div>
+          <div><dt>5</dt><dd data-en="Languages I use daily">Sprachen im Alltag</dd></div>
         </dl>
       </div>
     </section>
 
     <section class="section contact" id="kontakt">
       <div class="wrap reveal">
-        <p class="label">04 — Kontakt</p>
-        <h2>Lust auf ein Projekt zusammen?</h2>
+        <p class="label" data-en="04 — Contact">04 — Kontakt</p>
+        <h2 data-en="Want to build something together?">Lust auf ein Projekt zusammen?</h2>
         <a class="contact-link" href="https://github.com/Lyvt-Dev" target="_blank" rel="noopener">github.com/Lyvt-Dev <span aria-hidden="true">↗</span></a>
       </div>
     </section>
@@ -237,10 +238,11 @@
   <footer class="footer">
     <div class="wrap footer-row">
       <span>© 2026 Lyvt</span>
-      <span>3D-Modell selbst gebaut in Blockbench · three.js (MIT) · Inter Tight, JetBrains Mono (OFL) · Nicht mit Mojang oder Microsoft verbunden</span>
+      <span data-en="3D model built in Blockbench · three.js (MIT) · Inter Tight, JetBrains Mono (OFL) · Not affiliated with Mojang or Microsoft">3D-Modell selbst gebaut in Blockbench · three.js (MIT) · Inter Tight, JetBrains Mono (OFL) · Nicht mit Mojang oder Microsoft verbunden</span>
     </div>
   </footer>
 
+  <script type="module" src="js/i18n.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
