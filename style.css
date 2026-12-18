@@ -96,7 +96,7 @@ ol, ul { padding: 0; list-style: none; }
 .intro-lead { color: var(--fg-2); font-size: 18px; line-height: 1.55; max-width: 470px; }
 
 .facts { margin: 34px 0 36px; border-bottom: 1px solid transparent; transition: border-color 0.6s 0.6s; }
-.leaned .facts { border-bottom-color: var(--line-2); }
+.coded .facts { border-bottom-color: var(--line-2); }
 .facts > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line-2); }
 .fact dt { color: var(--fg-3); }
 .fact dd { font-size: 15px; font-weight: 500; }
@@ -113,13 +113,23 @@ ol, ul { padding: 0; list-style: none; }
 .btn-solid:hover { background: transparent; color: var(--fg); }
 .btn-line:hover { background: var(--fg); color: var(--bg); }
 
-/* Fakten erscheinen erst, wenn er sich angelehnt hat */
-.fact { opacity: 0; transform: translateY(10px); }
-.leaned .fact {
+/* Fakten werden erst "gecodet", wenn er mit dem Laptop tippt: erst Quelltext, dann das fertige Element */
+.fact { opacity: 0; transform: translateY(6px); }
+.fact.coded {
   opacity: 1; transform: none;
-  transition: opacity 0.6s var(--ease), transform 0.7s var(--ease);
-  transition-delay: calc(var(--i) * 70ms + 100ms);
+  transition: opacity 0.45s var(--ease), transform 0.5s var(--ease);
 }
+.fact.typing { opacity: 1; transform: none; transition: none; }
+.fact.typing:not(.scroll-hint) { position: relative; }
+.fact.typing, .fact.typing * { color: transparent !important; background: transparent !important; border-color: transparent !important; }
+.fact.typing::before {
+  content: attr(data-src) "\2590";
+  position: absolute; left: 0; right: 0; top: var(--src-top, 0); z-index: 1;
+  font: 400 13px/1.55 var(--mono); letter-spacing: 0; text-transform: none; white-space: pre-wrap;
+  color: var(--fg-2) !important;
+}
+.facts > .fact.typing { --src-top: 11px; }
+.scroll-hint.fact.typing::before { left: auto; right: 0; white-space: nowrap; }
 
 .scroll-hint { position: absolute; z-index: 3; right: max(32px, (100% - 1200px) / 2); bottom: 28px; color: var(--fg-3); transition: color 0.2s; }
 .scroll-hint:hover { color: var(--fg); }

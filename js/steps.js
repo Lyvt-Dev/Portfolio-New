@@ -92,3 +92,26 @@ export function blip(pitch = 1, gain = 1) {
   o.start(t); o2.start(t);
   o.stop(t + 0.09); o2.stop(t + 0.09);
 }
+
+// Tastenanschlag: kurzer, heller Klick
+export function key(gain = 1) {
+  if (!ctx || ctx.state !== 'running') return;
+  const t = ctx.currentTime + 0.003;
+  const v = gain * (0.7 + Math.random() * 0.5);
+  const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  s.buffer = noise;
+  s.playbackRate.value = 1.4 + Math.random() * 0.4;
+  f.type = 'bandpass'; f.frequency.value = 3200 + Math.random() * 1600; f.Q.value = 1.6;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(0.12 * v, t + 0.002);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+  s.connect(f).connect(g).connect(out);
+  s.start(t, Math.random() * 0.3);
+  s.stop(t + 0.04);
+  const o = ctx.createOscillator(), og = ctx.createGain();
+  o.frequency.value = 180 + Math.random() * 60;
+  og.gain.setValueAtTime(0.04 * v, t);
+  og.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+  o.connect(og).connect(out);
+  o.start(t); o.stop(t + 0.04);
+}

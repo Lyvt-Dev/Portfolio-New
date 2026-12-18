@@ -197,6 +197,12 @@ export async function loadRig(url) {
   return {
     object, mesh, update, height,
     headPos: out => out.copy(head).add(object.position),
+    // Matrix eines Bones: bildet Skin-Koordinaten der Ruhelage in den Modellraum der aktuellen Pose ab
+    bone: (name, out) => {
+      const bp = BONE[name][1];
+      return out.makeTranslation(object.position.x, object.position.y, object.position.z)
+        .multiply(boneW[name]).multiply(tmpM.makeTranslation(-bp[0], -bp[1], -bp[2]));
+    },
     // Punkt (Skin-Koordinaten der Ruhelage) im Modellraum der aktuellen Pose
     point: (bone, p, out) => {
       const bp = BONE[bone][1];

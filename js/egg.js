@@ -53,7 +53,7 @@ const GESTURES = {
     },
   },
   type: {
-    pose: { RightUpperArm: [50, 0, 4], RightLowerArm: [42, 0, 0], LeftUpperArm: [50, 0, -4], LeftLowerArm: [42, 0, 0], Head: [-10, 0, 0] },
+    pose: { RightUpperArm: [50, 0, 4], RightLowerArm: [42, 0, 0], LeftUpperArm: [50, 0, -4], LeftLowerArm: [42, 0, 0], Head: [-12, 0, 0] },
     move: (p, t) => {
       p.RightLowerArm[0] = 42 + Math.sin(t * 22) * 5;
       p.LeftLowerArm[0] = 42 + Math.sin(t * 22 + 1.7) * 5;
