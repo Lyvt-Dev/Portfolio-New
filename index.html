@@ -13,7 +13,8 @@
 <body>
   <nav class="nav">
     <a class="brand" href="#top"><canvas class="brand-head" width="8" height="8" aria-hidden="true"></canvas>Lyvt</a>
-    <div class="nav-links">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open" data-en="Menu">Menü</span><span class="menu-close" data-en="Close">Schließen</span></button>
+    <div class="nav-links" id="nav-links">
       <a href="#projekte"><span class="n">01</span><span data-en="Projects">Projekte</span></a>
       <a href="#stack"><span class="n">02</span>Stack</a>
       <a href="#ueber"><span class="n">03</span><span data-en="About">Über mich</span></a>
@@ -63,7 +64,7 @@
               <span class="row-n">01</span>
               <span class="row-title">Horizon</span>
               <span class="row-desc" data-en="Minecraft: Java Edition 26.3, rewritten from scratch in Rust and checked against vanilla with 281 differential harnesses.">Minecraft: Java Edition 26.3, von Grund auf in Rust neu geschrieben und mit 281 Differential-Harnesses gegen Vanilla geprüft.</span>
-              <span class="row-meta">Rust<br>Engine</span>
+              <span class="row-meta"><span>Rust</span><span>Engine</span></span>
               <span class="row-go" aria-hidden="true">↗</span>
             </a>
           </li>
@@ -72,7 +73,7 @@
               <span class="row-n">02</span>
               <span class="row-title">Coconut Client</span>
               <span class="row-desc" data-en="My own Minecraft launcher with a shop and a cosmetics mod. Plus the Coconut Clan website with 3D models from Blockbench.">Eigener Minecraft-Launcher mit Shop und Cosmetics-Mod. Dazu die Website des Coconut Clans mit 3D-Modellen aus Blockbench.</span>
-              <span class="row-meta">Tauri<br>Launcher</span>
+              <span class="row-meta"><span>Tauri</span><span>Launcher</span></span>
               <span class="row-go" aria-hidden="true">↗</span>
             </a>
           </li>
@@ -81,7 +82,7 @@
               <span class="row-n">03</span>
               <span class="row-title">Hanami Anticheat</span>
               <span class="row-desc" data-en="Anticheat for Paper and Folia with 44 checks for combat, movement and players, plus its own GUI for logs and settings.">Anticheat für Paper und Folia mit 44 Checks für Kampf, Bewegung und Spieler, plus eigener GUI für Logs und Einstellungen.</span>
-              <span class="row-meta">Java<br>Plugin</span>
+              <span class="row-meta"><span>Java</span><span>Plugin</span></span>
               <span class="row-go" aria-hidden="true"></span>
             </div>
           </li>
@@ -90,7 +91,7 @@
               <span class="row-n">04</span>
               <span class="row-title">HanamiCore</span>
               <span class="row-desc" data-en="Core plugin for my newest project, which is not released yet. Lots of features in one plugin, built for Folia.">Core-Plugin für mein neuestes Projekt, das noch nicht released ist. Viele Features in einem Plugin, gebaut für Folia.</span>
-              <span class="row-meta">Java<br>Folia</span>
+              <span class="row-meta"><span>Java</span><span>Folia</span></span>
               <span class="row-go" aria-hidden="true"></span>
             </div>
           </li>
@@ -99,7 +100,7 @@
               <span class="row-n">05</span>
               <span class="row-title" data-en="3D models">3D-Modelle</span>
               <span class="row-desc" data-en="Minecraft characters as 1:1 models with 3D skin layers, R6 and R15 rigs, poses and walk animations. Including the model at the top of this page.">Minecraft-Charaktere als 1:1-Modelle mit 3D-Skin-Layern, R6- und R15-Rigs, Posen und Walk-Animationen. Auch das Modell oben auf dieser Seite.</span>
-              <span class="row-meta">Blockbench<br>3D</span>
+              <span class="row-meta"><span>Blockbench</span><span>3D</span></span>
               <span class="row-go" aria-hidden="true"></span>
             </div>
           </li>
@@ -108,7 +109,7 @@
               <span class="row-n">06</span>
               <span class="row-title">Wisp Client</span>
               <span class="row-desc" data-en="Minecraft client in Rust with its own engine and modules like head glow.">Minecraft-Client in Rust mit eigener Engine und Modulen wie Head-Glow.</span>
-              <span class="row-meta">Rust<br>Client</span>
+              <span class="row-meta"><span>Rust</span><span>Client</span></span>
               <span class="row-go" aria-hidden="true">↗</span>
             </a>
           </li>
@@ -117,7 +118,7 @@
               <span class="row-n">07</span>
               <span class="row-title">RobBench</span>
               <span class="row-desc" data-en="Like Blockbench, but for Roblox animations.">Wie Blockbench, nur für Roblox-Animationen.</span>
-              <span class="row-meta">C++<br>Tool</span>
+              <span class="row-meta"><span>C++</span><span>Tool</span></span>
               <span class="row-go" aria-hidden="true">↗</span>
             </a>
           </li>
@@ -126,7 +127,7 @@
               <span class="row-n">08</span>
               <span class="row-title">Soundly</span>
               <span class="row-desc" data-en="Music player for Android with playlists, custom covers and an equalizer, plus a desktop version in Rust and GTK4.">Musik-Player für Android mit Playlists, eigenen Covern und Equalizer, dazu eine Desktop-Version in Rust und GTK4.</span>
-              <span class="row-meta">Kotlin<br>App</span>
+              <span class="row-meta"><span>Kotlin</span><span>App</span></span>
               <span class="row-go" aria-hidden="true"></span>
             </div>
           </li>
@@ -135,7 +136,7 @@
               <span class="row-n">09</span>
               <span class="row-title">ClanPlus</span>
               <span class="row-desc" data-en="Fully customizable clan plugin with Minecraft color codes for clan names.">Komplett anpassbares Clan-Plugin mit Minecraft-Farbcodes für Clan-Namen.</span>
-              <span class="row-meta">Java<br>Plugin</span>
+              <span class="row-meta"><span>Java</span><span>Plugin</span></span>
               <span class="row-go" aria-hidden="true">↗</span>
             </a>
           </li>
