@@ -1,0 +1,60 @@
+Copyright (c) 2026 Lyvt. Alle Rechte vorbehalten. / All rights reserved.
+
+================================================================================
+DEUTSCH
+================================================================================
+
+Dieses Repository ist nur eine Vorschau (Preview) des Quellcodes der Website
+von Lyvt. Es ist öffentlich, damit man sich den Code ansehen kann. Es ist
+KEINE Open-Source-Software.
+
+Erlaubt ist:
+  - den Code und die Dateien in diesem Repository auf GitHub anzusehen und
+    zu lesen.
+
+Nicht erlaubt ist, ohne vorherige schriftliche Erlaubnis von Lyvt:
+  - den Code, das Design, Texte, Bilder oder das 3D-Modell ganz oder in Teilen
+    zu kopieren, zu verwenden oder in eigene Projekte zu übernehmen,
+  - die Inhalte zu verändern, weiterzuverbreiten, zu veröffentlichen, zu hosten
+    oder zu verkaufen,
+  - abgeleitete Werke zu erstellen.
+
+Das Forken auf GitHub ist nur im Rahmen der GitHub-Nutzungsbedingungen
+erlaubt und gibt keine weiteren Rechte. Das 3D-Modell (assets/models) und der
+Skin (assets/skins) gehören Lyvt und wurden in Blockbench selbst gebaut.
+
+================================================================================
+ENGLISH
+================================================================================
+
+This repository is only a preview of the source code of Lyvt's website. It is
+public so the code can be viewed. It is NOT open source software.
+
+You may:
+  - view and read the code and files in this repository on GitHub.
+
+You may not, without prior written permission from Lyvt:
+  - copy, use or include the code, design, text, images or the 3D model, in
+    whole or in part, in your own projects,
+  - modify, redistribute, publish, host or sell any of the contents,
+  - create derivative works.
+
+Forking on GitHub is permitted only as required by the GitHub Terms of Service
+and grants no further rights. The 3D model (assets/models) and skin
+(assets/skins) belong to Lyvt and were built in Blockbench.
+
+================================================================================
+DRITTANBIETER / THIRD-PARTY
+================================================================================
+
+Die folgenden Dateien sind nicht von Lyvt und stehen unter ihren eigenen
+Lizenzen. / The following files are not by Lyvt and keep their own licenses:
+
+  - vendor/three.module.min.js – three.js, MIT License, (c) three.js authors
+  - assets/fonts/inter-tight-*.woff2 – Inter Tight, SIL Open Font License 1.1
+  - assets/fonts/jetbrains-mono-*.woff2 – JetBrains Mono, SIL Open Font License 1.1
+  - assets/icons/* (except block.svg, keyframe.svg) – Simple Icons, CC0 1.0;
+    the logos are trademarks of their respective owners
+
+Minecraft is a trademark of Mojang Studios. This project is not affiliated
+with Mojang or Microsoft.
